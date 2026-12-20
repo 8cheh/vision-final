@@ -1,0 +1,6 @@
+path: optional_gate/dataset
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: gate

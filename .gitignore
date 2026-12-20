@@ -1,0 +1,48 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets and local env
+.env
+.env.*
+*.pem
+credentials.json
+
+# Caches and editor
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# YOLO / Ultralytics caches
+*.cache
+wandb/
+mlruns/
+
+# Large raw media kept locally; README explains download/placement
+videos/raw/
+dataset/raw/
+dataset/images/
+dataset/labels/
+optional_gate/dataset/raw/
+optional_gate/dataset/images/
+optional_gate/dataset/labels/
+outputs/*.webm
+outputs/*.avi
+optional_gate/outputs/*.webm
+optional_gate/outputs/*.avi
+
+# Training dumps; documented copies live in reports/
+runs/
+yolo11n.pt
+*.pt
+!weights/*.pt
+
+# Keep documented result artifacts
+!reports/

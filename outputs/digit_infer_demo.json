@@ -1,0 +1,20 @@
+{
+  "source": "videos\\raw\\digit_infer_demo.webm",
+  "out": "outputs\\digit_infer_demo.mp4",
+  "frames": 534,
+  "detections": 793,
+  "class_counts": {
+    "1": 57,
+    "9": 79,
+    "7": 93,
+    "8": 93,
+    "4": 93,
+    "2": 87,
+    "6": 92,
+    "5": 66,
+    "3": 66,
+    "0": 67
+  },
+  "conf": 0.25,
+  "imgsz": 1280
+}

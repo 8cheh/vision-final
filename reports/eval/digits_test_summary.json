@@ -1,0 +1,124 @@
+{
+  "weights": "weights\\digits_best.pt",
+  "split": "test",
+  "imgsz": 1280,
+  "conf": 0.25,
+  "iou_match": 0.5,
+  "images": 167,
+  "seconds": 20.593444900005125,
+  "ms_per_image": 123.31404131739596,
+  "precision": 0.9611375286474197,
+  "recall": 0.9584448476636818,
+  "map50": 0.9636988594738595,
+  "map50_95": 0.8402380177318437,
+  "per_class": {
+    "0": {
+      "correct": 27,
+      "misclass": 0,
+      "miss": 0,
+      "fp": 1,
+      "gt": 27
+    },
+    "1": {
+      "correct": 28,
+      "misclass": 0,
+      "miss": 0,
+      "fp": 0,
+      "gt": 28
+    },
+    "2": {
+      "correct": 13,
+      "misclass": 0,
+      "miss": 1,
+      "fp": 1,
+      "gt": 14
+    },
+    "3": {
+      "correct": 25,
+      "misclass": 1,
+      "miss": 0,
+      "fp": 2,
+      "gt": 26
+    },
+    "4": {
+      "correct": 24,
+      "misclass": 0,
+      "miss": 1,
+      "fp": 2,
+      "gt": 25
+    },
+    "5": {
+      "correct": 23,
+      "misclass": 0,
+      "miss": 0,
+      "fp": 1,
+      "gt": 23
+    },
+    "6": {
+      "correct": 24,
+      "misclass": 2,
+      "miss": 0,
+      "fp": 1,
+      "gt": 26
+    },
+    "7": {
+      "correct": 22,
+      "misclass": 0,
+      "miss": 0,
+      "fp": 1,
+      "gt": 22
+    },
+    "8": {
+      "correct": 25,
+      "misclass": 0,
+      "miss": 1,
+      "fp": 2,
+      "gt": 26
+    },
+    "9": {
+      "correct": 28,
+      "misclass": 0,
+      "miss": 1,
+      "fp": 0,
+      "gt": 29
+    }
+  },
+  "confusion_pairs": {
+    "3->5": 1,
+    "6->8": 2
+  },
+  "error_cases": [
+    "digit_test_01_0021.jpg",
+    "digit_test_01_0025.jpg",
+    "digit_test_01_0027.jpg",
+    "digit_test_01_0032.jpg",
+    "digit_test_01_0037.jpg",
+    "digit_test_01_0049.jpg",
+    "digit_test_02_0003.jpg",
+    "digit_test_02_0006.jpg",
+    "digit_test_02_0047.jpg",
+    "digit_test_02_0055.jpg",
+    "digit_test_02_0058.jpg",
+    "digit_test_02_0065.jpg",
+    "digit_test_02_0072.jpg",
+    "digit_test_02_0073.jpg"
+  ],
+  "focus_6_9": {
+    "6": {
+      "correct": 24,
+      "misclass": 2,
+      "miss": 0,
+      "fp": 1,
+      "gt": 26
+    },
+    "9": {
+      "correct": 28,
+      "misclass": 0,
+      "miss": 1,
+      "fp": 0,
+      "gt": 29
+    },
+    "6_to_9": 0,
+    "9_to_6": 0
+  }
+}

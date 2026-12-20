@@ -1,0 +1,125 @@
+{
+  "images": 168,
+  "pairs": {
+    "5->8": 1,
+    "1->7": 5,
+    "5->3": 11,
+    "6->8": 15,
+    "2->3": 3,
+    "9->6": 8,
+    "4->8": 1,
+    "7->4": 1,
+    "5->6": 1,
+    "3->5": 1,
+    "4->7": 1,
+    "6->9": 1,
+    "1->6": 2,
+    "2->5": 1,
+    "5->9": 1,
+    "8->9": 2,
+    "2->4": 1,
+    "5->4": 1,
+    "0->7": 1
+  },
+  "per_class": {
+    "0": {
+      "gt": 18,
+      "correct": 17,
+      "fp": 3,
+      "mis": 1
+    },
+    "1": {
+      "gt": 28,
+      "mis": 7,
+      "fp": 5,
+      "correct": 19,
+      "miss": 2
+    },
+    "2": {
+      "gt": 29,
+      "correct": 23,
+      "mis": 5,
+      "fp": 3,
+      "miss": 1
+    },
+    "3": {
+      "gt": 26,
+      "correct": 25,
+      "fp": 4,
+      "mis": 1
+    },
+    "4": {
+      "gt": 25,
+      "correct": 23,
+      "mis": 2,
+      "fp": 4
+    },
+    "5": {
+      "gt": 23,
+      "mis": 15,
+      "correct": 8,
+      "fp": 2
+    },
+    "6": {
+      "gt": 26,
+      "correct": 10,
+      "fp": 6,
+      "mis": 16
+    },
+    "7": {
+      "gt": 25,
+      "correct": 24,
+      "fp": 3,
+      "mis": 1
+    },
+    "8": {
+      "gt": 27,
+      "correct": 25,
+      "fp": 8,
+      "mis": 2
+    },
+    "9": {
+      "fp": 7,
+      "gt": 21,
+      "mis": 8,
+      "correct": 13
+    }
+  },
+  "focus_cases": [
+    "digit_val_01_0002.jpg",
+    "digit_val_01_0005.jpg",
+    "digit_val_01_0007.jpg",
+    "digit_val_01_0010.jpg",
+    "digit_val_01_0012.jpg",
+    "digit_val_01_0017.jpg",
+    "digit_val_01_0021.jpg",
+    "digit_val_01_0023.jpg",
+    "digit_val_01_0031.jpg",
+    "digit_val_01_0032.jpg",
+    "digit_val_01_0037.jpg",
+    "digit_val_01_0039.jpg",
+    "digit_val_01_0044.jpg",
+    "digit_val_01_0046.jpg",
+    "digit_val_01_0063.jpg",
+    "digit_val_01_0064.jpg",
+    "digit_val_01_0072.jpg",
+    "digit_val_01_0075.jpg",
+    "digit_val_01_0079.jpg",
+    "digit_val_01_0080.jpg",
+    "digit_val_02_0005.jpg",
+    "digit_val_02_0013.jpg",
+    "digit_val_02_0018.jpg",
+    "digit_val_02_0022.jpg",
+    "digit_val_02_0027.jpg",
+    "digit_val_02_0038.jpg",
+    "digit_val_02_0048.jpg",
+    "digit_val_02_0055.jpg",
+    "digit_val_02_0056.jpg",
+    "digit_val_02_0060.jpg",
+    "digit_val_02_0061.jpg",
+    "digit_val_02_0069.jpg",
+    "digit_val_02_0070.jpg",
+    "digit_val_02_0073.jpg",
+    "digit_val_02_0074.jpg"
+  ]
+}

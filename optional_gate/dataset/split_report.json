@@ -1,0 +1,55 @@
+{
+  "stats": {
+    "train": {
+      "images": 384,
+      "boxes": 780,
+      "negatives": 0,
+      "multi": 284,
+      "sessions": [
+        "gate_train_01",
+        "gate_train_02",
+        "gate_train_03",
+        "gate_train_04"
+      ],
+      "images_per_class": {
+        "gate": 384
+      },
+      "boxes_per_class": {
+        "gate": 780
+      }
+    },
+    "val": {
+      "images": 26,
+      "boxes": 54,
+      "negatives": 0,
+      "multi": 20,
+      "sessions": [
+        "gate_val_01"
+      ],
+      "images_per_class": {
+        "gate": 26
+      },
+      "boxes_per_class": {
+        "gate": 54
+      }
+    },
+    "test": {
+      "images": 52,
+      "boxes": 108,
+      "negatives": 0,
+      "multi": 40,
+      "sessions": [
+        "gate_test_01",
+        "gate_test_02"
+      ],
+      "images_per_class": {
+        "gate": 52
+      },
+      "boxes_per_class": {
+        "gate": 108
+      }
+    }
+  },
+  "problems": [],
+  "yaml": "D:\\github\\Renwu3\\optional_gate\\dataset\\data.yaml"
+}

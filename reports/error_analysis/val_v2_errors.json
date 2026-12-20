@@ -1,0 +1,85 @@
+{
+  "images": 168,
+  "pairs": {
+    "6->8": 3,
+    "1->7": 1
+  },
+  "per_class": {
+    "0": {
+      "gt": 18,
+      "correct": 18,
+      "fp": 1
+    },
+    "1": {
+      "gt": 28,
+      "correct": 26,
+      "fp": 2,
+      "mis": 1,
+      "miss": 1
+    },
+    "2": {
+      "gt": 29,
+      "correct": 29,
+      "fp": 2
+    },
+    "3": {
+      "gt": 26,
+      "correct": 26,
+      "fp": 1
+    },
+    "4": {
+      "gt": 25,
+      "correct": 25,
+      "fp": 4
+    },
+    "5": {
+      "gt": 23,
+      "correct": 23
+    },
+    "6": {
+      "gt": 26,
+      "correct": 23,
+      "fp": 4,
+      "mis": 3
+    },
+    "7": {
+      "gt": 25,
+      "correct": 25,
+      "fp": 1
+    },
+    "8": {
+      "gt": 27,
+      "correct": 27,
+      "fp": 5
+    },
+    "9": {
+      "gt": 21,
+      "correct": 21,
+      "fp": 2
+    }
+  },
+  "error_cases": [
+    "digit_val_01_0007.jpg",
+    "digit_val_01_0018.jpg",
+    "digit_val_01_0020.jpg",
+    "digit_val_01_0021.jpg",
+    "digit_val_01_0023.jpg",
+    "digit_val_01_0043.jpg",
+    "digit_val_01_0056.jpg",
+    "digit_val_01_0058.jpg",
+    "digit_val_01_0063.jpg",
+    "digit_val_01_0067.jpg",
+    "digit_val_01_0068.jpg",
+    "digit_val_01_0079.jpg",
+    "digit_val_01_0080.jpg",
+    "digit_val_02_0004.jpg",
+    "digit_val_02_0017.jpg",
+    "digit_val_02_0018.jpg",
+    "digit_val_02_0042.jpg",
+    "digit_val_02_0056.jpg",
+    "digit_val_02_0061.jpg",
+    "digit_val_02_0069.jpg"
+  ],
+  "imgsz": 960,
+  "conf": 0.25
+}
