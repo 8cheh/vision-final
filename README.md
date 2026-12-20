@@ -1,4 +1,4 @@
-# 水下数字识别与门框测距
+# 水下数字识别与门框测距(Vision Final)
 
 从 [AquaVision 水下视觉采集](https://green-leaf-55cb.ovo-wxy07.workers.dev/) 获取画面，训练 YOLO 模型定位并识别 0～9，并完成门框检测、深度和水平角估计。
 
