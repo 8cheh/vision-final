@@ -11,8 +11,15 @@
 - 采集时覆盖不同高度、左右偏移、清水 / 青绿 / 弱光 / 浑浊，以及同一画面中的多个数字。
 - 按采集会话整段划分 `train` / `val` / `test`，同一会话的画面不跨集合。
 - 最终推理视频单独录制，不参与训练、验证和测试划分。
+- 在原有 5 个训练会话之外，只追加 `digit_train_06` ~ `digit_train_15`。验证集和测试集保持不变。
 
-数字数据集统计见 `reports/dataset_stats.md`。标注示例见 `reports/label_examples/`，其中 `qa_digit_6.jpg`、`qa_digit_9.jpg` 保留了下划线。
+```bash
+python scripts/collect_digits.py --frames-only
+python scripts/collect_digits.py --extra-train
+python scripts/build_dataset.py
+```
+
+数字数据集统计见 `reports/dataset_stats.md`。当前划分为 train 1786 张 / 2518 框，val 168 张 / 248 框，test 167 张 / 246 框。标注示例见 `reports/label_examples/`，其中 `qa_digit_6.jpg`、`qa_digit_9.jpg` 保留了下划线。
 
 门框素材与结果放在 `optional_gate/`。门框按会话划分为 train 384 张 / 780 框，val 26 张 / 54 框，test 52 张 / 108 框。
 
@@ -30,7 +37,7 @@ python -m playwright install chrome
 数字模型最终方案：
 
 ```bash
-python scripts/train.py --data data.yaml --model yolo11n.pt --epochs 40 --batch 8 --imgsz 960 --device cpu --project runs/train --name digits_yolo11n_v2 --workers 4 --patience 15 --fliplr 0 --flipud 0 --degrees 10 --mosaic 0.5 --erasing 0.0 --cls 1.0 --close-mosaic 10
+python scripts/train.py --data data.yaml --model yolo11n.pt --epochs 40 --batch 8 --imgsz 960 --device cpu --project runs/train --name digits_yolo11n_v3 --workers 4 --patience 15 --fliplr 0 --flipud 0 --degrees 10 --mosaic 0.5 --erasing 0.0 --cls 1.0 --close-mosaic 10
 ```
 
 选择理由：
@@ -38,7 +45,7 @@ python scripts/train.py --data data.yaml --model yolo11n.pt --epochs 40 --batch 
 - `YOLO11n`：参数量和计算量小，适合本机 CPU 训练和后续视频推理。
 - `imgsz=960`：原图 1280×720，号牌中位宽度约 45 px。第一轮 `imgsz=640` 后号牌只剩二十像素左右，5/3、6/8 和下划线更难分。
 - `batch=8`：在 CPU 内存和速度之间折中。
-- `epochs=40`、`patience=15`：数据规模中等，配合预训练权重和早停。本次跑满 40 epoch，约 3.16 小时，最佳权重来自第 39 轮。
+- `epochs=40`、`patience=15`：配合预训练权重和早停。本次跑满 40 epoch，约 8.73 小时，最佳权重来自第 39 轮。
 - `fliplr=0`、`erasing=0`：左右翻转会破坏数字朝向，随机擦除可能去掉 6/9 下划线。
 - `degrees=10`、`mosaic=0.5`、`cls=1.0`：覆盖号牌倾角，减弱 Mosaic 造成的进一步缩小，并提高分类损失权重。
 
@@ -64,11 +71,11 @@ python scripts/compare.py --weights weights/digits_best.pt --data data.yaml --va
 
 | imgsz | Precision | Recall | mAP50 | mAP50-95 | ms/张 |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 640 | 0.944 | 0.857 | 0.896 | 0.764 | 45.3 |
-| 960 | 0.959 | 0.995 | 0.992 | 0.888 | 76.8 |
-| 1280 | 0.981 | 0.992 | 0.990 | 0.873 | 117.2 |
+| 640 | 0.996 | 0.988 | 0.985 | 0.904 | 44.4 |
+| 960 | 0.996 | 0.999 | 0.995 | 0.960 | 76.7 |
+| 1280 | 0.997 | 0.996 | 0.989 | 0.945 | 117.0 |
 
-960 的 mAP50-95 略高，但 1280 修掉了验证集上剩余的 6→8，且逐类检查更稳。最终推理和评估固定 `imgsz=1280`。对比结果：`reports/compare/digits_imgsz.json`。
+960 的 mAP50 和 mAP50-95 更高。按最终工作点置信度 0.25、IoU 匹配 0.5 复查验证集时，1280 为漏检 1、误检 1；960 为漏检 1、误检 9。最终推理和评估固定 `imgsz=1280`。对比结果：`reports/compare/digits_imgsz.json`。
 
 独立测试集评估：
 
@@ -78,24 +85,24 @@ python scripts/evaluate.py --weights weights/digits_best.pt --data data.yaml --s
 
 逐类统计使用置信度阈值 `0.25`、IoU 匹配阈值 `0.5`。
 
-独立测试集 167 张：Precision 0.961，Recall 0.958，mAP50 0.964，mAP50-95 0.840。CPU 约 123 ms/张。
+独立测试集 167 张：Precision 0.983，Recall 0.981，mAP50 0.976，mAP50-95 0.932。CPU 约 122 ms/张。
 
 | 数字 | GT | 正确 | 错分类 | 漏检 | 误检 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 0 | 27 | 27 | 0 | 0 | 1 |
+| 0 | 27 | 27 | 0 | 0 | 0 |
 | 1 | 28 | 28 | 0 | 0 | 0 |
 | 2 | 14 | 13 | 0 | 1 | 1 |
-| 3 | 26 | 25 | 1 | 0 | 2 |
-| 4 | 25 | 24 | 0 | 1 | 2 |
-| 5 | 23 | 23 | 0 | 0 | 1 |
-| 6 | 26 | 24 | 2 | 0 | 1 |
-| 7 | 22 | 22 | 0 | 0 | 1 |
+| 3 | 26 | 26 | 0 | 0 | 0 |
+| 4 | 25 | 24 | 0 | 1 | 1 |
+| 5 | 23 | 23 | 0 | 0 | 0 |
+| 6 | 26 | 26 | 0 | 0 | 1 |
+| 7 | 22 | 22 | 0 | 0 | 0 |
 | 8 | 26 | 25 | 0 | 1 | 2 |
-| 9 | 29 | 28 | 0 | 1 | 0 |
+| 9 | 29 | 29 | 0 | 0 | 0 |
 
-6 与 9 互混为 0。主要混淆是 `6->8` 2 次、`3->5` 1 次。混淆矩阵：`reports/eval/digits_test_confusion_matrix.png`。完整数字：`reports/eval/digits_test_summary.json`。
+错分类为 0。6 与 9 互混为 0。漏检和误检主要来自贴边残牌，以及 `digit_test_01_0027.jpg` 的标注框偏移。混淆矩阵：`reports/eval/digits_test_confusion_matrix.png`。完整数字：`reports/eval/digits_test_summary.json`。
 
-验证集 1280：Precision 0.981，Recall 0.992，mAP50 0.990，mAP50-95 0.873。5 为 23/23，6 为 26/26，9 为 21/21。
+验证集 1280：Precision 0.997，Recall 0.996，mAP50 0.989，mAP50-95 0.945。5 为 23/23，6 为 26/26，9 为 21/21。
 
 错误案例、原因和改进见 `reports/error_analysis.md`。测试集错例图在 `reports/error_analysis/test_1280/`。
 
@@ -115,7 +122,7 @@ python scripts/infer_video.py --weights weights/digits_best.pt --source videos/r
 python scripts/infer_video.py --weights weights/digits_best.pt --source videos/raw/digit_infer_b.webm --out outputs/digit_infer_b.mp4 --imgsz 1280 --conf 0.25 --device cpu
 ```
 
-主验收视频覆盖 0～9，每类都有近景、中距和高处小目标，并包含多数字同框，例如 5/1/3、0/3/9、4/8/7。画面显示检测框、类别和置信度。抽查帧见 `reports/video_samples/infer_demo_sheet.jpg`。
+主验收视频覆盖 0～9，每类都有近景、中距和高处小目标，并包含多数字同框，例如 5/1/3。画面显示检测框、类别和置信度。抽查帧见 `reports/video_samples/infer_demo_sheet.jpg`。
 
 可播放链接：
 

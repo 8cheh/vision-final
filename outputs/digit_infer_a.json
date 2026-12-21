@@ -1,8 +1,8 @@
 {
-  "source": "videos\\raw\\digit_infer_a.webm",
-  "out": "outputs\\digit_infer_a.mp4",
+  "source": "videos/raw/digit_infer_a.webm",
+  "out": "outputs/digit_infer_a.mp4",
   "frames": 214,
-  "detections": 347,
+  "detections": 353,
   "class_counts": {
     "4": 32,
     "0": 59,
@@ -12,7 +12,7 @@
     "6": 29,
     "9": 28,
     "8": 43,
-    "7": 37,
+    "7": 43,
     "5": 29
   },
   "conf": 0.25,

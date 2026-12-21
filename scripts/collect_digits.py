@@ -36,6 +36,20 @@ SESSIONS = [
     {"id": "digit_test_02", "split": "test", "water": "green", "shuffle": True, "seed": 99},
 ]
 
+# Extra train-only sessions. Val/test stay frozen.
+EXTRA_TRAIN_SESSIONS = [
+    {"id": "digit_train_06", "split": "train", "water": "clear", "shuffle": True, "seed": 106},
+    {"id": "digit_train_07", "split": "train", "water": "training", "shuffle": True, "seed": 117},
+    {"id": "digit_train_08", "split": "train", "water": "overcast", "shuffle": True, "seed": 128},
+    {"id": "digit_train_09", "split": "train", "water": "green", "shuffle": True, "seed": 139},
+    {"id": "digit_train_10", "split": "train", "water": "green", "shuffle": True, "seed": 150},
+    {"id": "digit_train_11", "split": "train", "water": "overcast", "shuffle": True, "seed": 161},
+    {"id": "digit_train_12", "split": "train", "water": "training", "shuffle": True, "seed": 172},
+    {"id": "digit_train_13", "split": "train", "water": "clear", "shuffle": True, "seed": 183},
+    {"id": "digit_train_14", "split": "train", "water": "green", "shuffle": True, "seed": 194},
+    {"id": "digit_train_15", "split": "train", "water": "overcast", "shuffle": True, "seed": 205},
+]
+
 
 def visible_cards(gt, min_side=22, min_vis=0.82, min_area=420):
     kept = []
@@ -167,6 +181,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--videos-only", action="store_true")
     parser.add_argument("--frames-only", action="store_true")
+    parser.add_argument("--extra-train", action="store_true", help="Collect only EXTRA_TRAIN_SESSIONS")
     args = parser.parse_args()
 
     RAW.mkdir(parents=True, exist_ok=True)
@@ -175,10 +190,13 @@ def main():
     with sync_playwright() as p:
         browser, page = launch_page(p, headed=True)
         try:
-            if not args.videos_only:
+            if args.extra_train:
+                summaries = [collect_session(page, s) for s in EXTRA_TRAIN_SESSIONS]
+                write_json(RAW / "digit_extra_train_sessions.json", summaries)
+            elif not args.videos_only:
                 summaries = [collect_session(page, s) for s in SESSIONS]
                 write_json(RAW / "digit_sessions.json", summaries)
-            if not args.frames_only:
+            if not args.frames_only and not args.extra_train:
                 drive_and_record(page, VIDEO_DIR / "digit_infer_a.webm", "training", True, 123)
                 drive_and_record(page, VIDEO_DIR / "digit_infer_b.webm", "overcast", True, 456)
         finally:

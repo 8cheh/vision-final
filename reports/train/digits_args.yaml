@@ -12,8 +12,8 @@ save_period: -1
 cache: false
 device: cpu
 workers: 4
-project: runs\train
-name: digits_yolo11n_v2
+project: runs/train
+name: digits_yolo11n_v3
 exist_ok: true
 pretrained: true
 optimizer: auto
@@ -108,4 +108,4 @@ auto_augment: randaugment
 erasing: 0.0
 cfg: null
 tracker: tracktrack.yaml
-save_dir: D:\github\Renwu3\runs\detect\runs\train\digits_yolo11n_v2
+save_dir: D:\github\Renwu3\runs\detect\runs\train\digits_yolo11n_v3

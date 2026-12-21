@@ -1,22 +1,22 @@
 {
-  "weights": "weights\\digits_best.pt",
+  "weights": "weights/digits_best.pt",
   "split": "val",
   "imgsz": 1280,
   "conf": 0.25,
   "iou_match": 0.5,
   "images": 168,
-  "seconds": 20.40320669999346,
-  "ms_per_image": 121.4476589285325,
-  "precision": 0.9814338933224,
-  "recall": 0.9922380055402801,
-  "map50": 0.9895661574074073,
-  "map50_95": 0.8728738509558789,
+  "seconds": 19.31296389992349,
+  "ms_per_image": 114.95811845192553,
+  "precision": 0.9966666666666667,
+  "recall": 0.9964285714285716,
+  "map50": 0.9893666666666665,
+  "map50_95": 0.9445537515353596,
   "per_class": {
     "0": {
       "correct": 18,
       "misclass": 0,
       "miss": 0,
-      "fp": 1,
+      "fp": 0,
       "gt": 18
     },
     "1": {
@@ -30,21 +30,21 @@
       "correct": 29,
       "misclass": 0,
       "miss": 0,
-      "fp": 1,
+      "fp": 0,
       "gt": 29
     },
     "3": {
       "correct": 26,
       "misclass": 0,
       "miss": 0,
-      "fp": 1,
+      "fp": 0,
       "gt": 26
     },
     "4": {
-      "correct": 24,
-      "misclass": 1,
+      "correct": 25,
+      "misclass": 0,
       "miss": 0,
-      "fp": 1,
+      "fp": 0,
       "gt": 25
     },
     "5": {
@@ -58,7 +58,7 @@
       "correct": 26,
       "misclass": 0,
       "miss": 0,
-      "fp": 1,
+      "fp": 0,
       "gt": 26
     },
     "7": {
@@ -72,7 +72,7 @@
       "correct": 27,
       "misclass": 0,
       "miss": 0,
-      "fp": 0,
+      "fp": 1,
       "gt": 27
     },
     "9": {
@@ -83,23 +83,17 @@
       "gt": 21
     }
   },
-  "confusion_pairs": {
-    "4->2": 1
-  },
+  "confusion_pairs": {},
   "error_cases": [
-    "digit_val_01_0018.jpg",
-    "digit_val_01_0043.jpg",
-    "digit_val_01_0071.jpg",
-    "digit_val_02_0020.jpg",
-    "digit_val_02_0056.jpg",
-    "digit_val_02_0061.jpg"
+    "digit_val_02_0004.jpg",
+    "digit_val_02_0056.jpg"
   ],
   "focus_6_9": {
     "6": {
       "correct": 26,
       "misclass": 0,
       "miss": 0,
-      "fp": 1,
+      "fp": 0,
       "gt": 26
     },
     "9": {
